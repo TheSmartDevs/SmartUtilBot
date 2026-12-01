@@ -79,7 +79,7 @@ def compress_pdf(input_path, output_path, max_dimension, jpeg_quality, compressi
         
         page.compress_content_streams(level=compression_level)
     
-    writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+    writer.compress_identical_objects()
     
     with open(output_path, "wb") as f:
         writer.write(f)
